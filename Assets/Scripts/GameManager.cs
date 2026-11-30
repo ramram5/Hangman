@@ -10,11 +10,14 @@ public class GameManager : MonoBehaviour
     public Transform row3;
     public Transform row4;
     public Transform row5;
+    public CategoryManager categoryManager;
+    public PlayerProgress playerProgress;
     public GameObject letterButtonPrefab;
 
     public TMP_Text wordText;
     public TMP_Text messageText;
     public TMP_Text attemptsText;
+    public TMP_Text clueText;
     public HangmanDrawing hangmanDrawing;
     public GameObject restartButton;
 
@@ -23,9 +26,12 @@ public class GameManager : MonoBehaviour
     private int remainingAttempts = 6;
     private bool gameEnded = false;
     private char[] displayedWord;
+    private string selectedCategory = "Animals";
 
     void Start()
     {
+        secretWord = categoryManager.GetRandomWord(selectedCategory);
+        clueText.text = categoryManager.GetClue(secretWord);
         displayedWord = new char[secretWord.Length];
 
         for (int i = 0; i < displayedWord.Length; i++)
@@ -68,10 +74,16 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             Button button = newButton.GetComponent<Button>();
 
             button.onClick.AddListener(() =>
-            {
-                GuessLetter(selectedLetter);
-                button.interactable = false;
-            });
+{
+    GuessLetter(selectedLetter);
+
+    button.interactable = false;
+    button.transition = Selectable.Transition.None;
+
+    button.image.color = secretWord.Contains(selectedLetter)
+        ? new Color(0.2f, 0.65f, 0.35f)
+        : new Color(0.75f, 0.25f, 0.25f);
+});
         }
     }
 }
@@ -102,6 +114,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             {
                 messageText.text = "You Win!";
                 gameEnded = true;
+                playerProgress.AddCoins(20);
                 restartButton.SetActive(true);
             }
             else
@@ -123,6 +136,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
                     "Game Over! The word was " + secretWord;
 
                 gameEnded = true;
+                playerProgress.AddCoins(5);
                 restartButton.SetActive(true);
             }
             else
