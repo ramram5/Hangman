@@ -77,7 +77,27 @@ public int GetCompletedWordCount(string category)
 {
     return PlayerPrefs.GetInt("CompletedCount_" + category, 0);
 }
+public bool ClaimCategoryBonus(string category)
+{
+    string key = "CategoryBonus_" + category;
 
+    if (PlayerPrefs.GetInt(key, 0) == 1)
+    {
+        return false;
+    }
+
+    if (GetCompletedWordCount(category) < 10)
+    {
+        return false;
+    }
+
+    PlayerPrefs.SetInt(key, 1);
+    PlayerPrefs.Save();
+
+    AddCoins(50);
+
+    return true;
+}
 public bool IsWordCompleted(string category, string word)
 {
     string key = "Completed_" + category + "_" + word;

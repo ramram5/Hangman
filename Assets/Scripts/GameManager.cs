@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text messageText;
     public TMP_Text attemptsText;
     public TMP_Text clueText;
+    public TMP_Text categoryProgressText;
     public HangmanDrawing hangmanDrawing;
     public GameObject restartButton;
     public GameObject nextWordButton;
@@ -49,6 +50,7 @@ public class GameManager : MonoBehaviour
 
         messageText.text = "Guess the word!";
         UpdateAttemptsDisplay();
+        UpdateCategoryProgressDisplay();
     }
 
     void ResetRound()
@@ -76,6 +78,13 @@ public class GameManager : MonoBehaviour
     nextWordButton.SetActive(false);
     tryAgainButton.SetActive(false);
     restartButton.SetActive(false);
+}
+
+void UpdateCategoryProgressDisplay()
+{
+    int completed = playerProgress.GetCompletedWordCount(selectedCategory);
+
+    categoryProgressText.text = selectedCategory + ": " + completed + "/10";
 }
 
 public void NextWord()
@@ -175,9 +184,15 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
                 gameEnded = true;
 
                 if (playerProgress.CompleteWord(selectedCategory, secretWord))
-                        { 
-                            playerProgress.AddCoins(20);
-                        }
+                    {
+                        playerProgress.AddCoins(20);
+                        UpdateCategoryProgressDisplay();
+
+                        if (playerProgress.ClaimCategoryBonus(selectedCategory))
+                        {
+                          messageText.text = "You completed the category! +50 Bonus Coins!";
+                         }
+                    }
 
                 nextWordButton.SetActive(true);
                 tryAgainButton.SetActive(false);
