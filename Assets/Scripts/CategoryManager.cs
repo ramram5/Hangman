@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CategoryManager : MonoBehaviour
 {
-    private Dictionary<string, List<string>> wordPools =
-        new Dictionary<string, List<string>>();
+    public PlayerProgress playerProgress;
+   
 
     private Dictionary<string, string[]> categories =
         new Dictionary<string, string[]>
@@ -112,41 +112,35 @@ private Dictionary<string, string> clues =
     { "RAINBOW", "A colorful arc that can appear after rain." }
 };
 
-    void Awake()
-    {
-        foreach (var category in categories)
-        {
-            wordPools[category.Key] =
-                new List<string>(category.Value);
-        }
-    }
 
     public string GetRandomWord(string category)
+{
+    if (!categories.ContainsKey(category))
     {
-        if (!wordPools.ContainsKey(category))
-        {
-            Debug.LogError("Category not found: " + category);
-            return "";
-        }
-
-        List<string> pool = wordPools[category];
-
-        // Refill when all words have been used
-        if (pool.Count == 0)
-        {
-            pool.AddRange(categories[category]);
-        }
-
-        // Pick a random word
-        int randomIndex = Random.Range(0, pool.Count);
-
-        string selectedWord = pool[randomIndex];
-
-        // Remove the selected word to prevent repetition
-        pool.RemoveAt(randomIndex);
-
-        return selectedWord;
+        Debug.LogError("Category not found: " + category);
+        return "";
     }
+
+    List<string> availableWords = new List<string>();
+
+    foreach (string word in categories[category])
+    {
+        if (!playerProgress.IsWordCompleted(category, word))
+        {
+            availableWords.Add(word);
+        }
+    }
+
+    if (availableWords.Count == 0)
+    {
+        Debug.Log("All words completed in " + category);
+        return "";
+    }
+
+    int randomIndex = Random.Range(0, availableWords.Count);
+
+    return availableWords[randomIndex];
+}
 
     public string GetClue(string word)
 {

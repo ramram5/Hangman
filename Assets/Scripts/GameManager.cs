@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     public TMP_Text clueText;
     public HangmanDrawing hangmanDrawing;
     public GameObject restartButton;
+    public GameObject nextWordButton;
+    public GameObject tryAgainButton;
 
     private int wrongGuesses = 0;
     private string secretWord = "UNITY";
@@ -42,12 +44,61 @@ public class GameManager : MonoBehaviour
         UpdateWordDisplay();
         GenerateLetterButtons();
         restartButton.SetActive(false);
+        nextWordButton.SetActive(false);
+        tryAgainButton.SetActive(false);
 
         messageText.text = "Guess the word!";
         UpdateAttemptsDisplay();
     }
-    
 
+    void ResetRound()
+{
+    remainingAttempts = 6;
+    wrongGuesses = 0;
+    gameEnded = false;
+
+    displayedWord = new char[secretWord.Length];
+
+    for (int i = 0; i < displayedWord.Length; i++)
+    {
+        displayedWord[i] = '_';
+    }
+
+    UpdateWordDisplay();
+    UpdateAttemptsDisplay();
+
+    GenerateLetterButtons();
+
+    hangmanDrawing.UpdateDrawing(0);
+
+    messageText.text = "Guess the word!";
+
+    nextWordButton.SetActive(false);
+    tryAgainButton.SetActive(false);
+    restartButton.SetActive(false);
+}
+
+public void NextWord()
+{
+    secretWord = categoryManager.GetRandomWord(selectedCategory);
+
+    if (string.IsNullOrEmpty(secretWord))
+    {
+        messageText.text = "You've completed all words!";
+        nextWordButton.SetActive(false);
+        return;
+    }
+
+    clueText.text = categoryManager.GetClue(secretWord);
+
+    ResetRound();
+}
+
+public void TryAgain()
+{
+    ResetRound();
+}
+    
     void GenerateLetterButtons()
 {
     string[] keyboardRows =
@@ -60,6 +111,14 @@ public class GameManager : MonoBehaviour
 };
 
 Transform[] rows = { row1, row2, row3, row4, row5 };
+
+    foreach (Transform row in rows)
+{
+    foreach (Transform child in row)
+    {
+        Destroy(child.gameObject);
+    }
+}
 
     for (int i = 0; i < rows.Length; i++)
     {
@@ -114,8 +173,14 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             {
                 messageText.text = "You Win!";
                 gameEnded = true;
-                playerProgress.AddCoins(20);
-                restartButton.SetActive(true);
+
+                if (playerProgress.CompleteWord(selectedCategory, secretWord))
+                        { 
+                            playerProgress.AddCoins(20);
+                        }
+
+                nextWordButton.SetActive(true);
+                tryAgainButton.SetActive(false);
             }
             else
             {
@@ -133,11 +198,13 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             if (remainingAttempts <= 0)
             {
                 messageText.text =
-                    "Game Over! The word was " + secretWord;
+                "Game Over! The word was " + secretWord;
 
-                gameEnded = true;
-                playerProgress.AddCoins(5);
-                restartButton.SetActive(true);
+                    gameEnded = true;
+                    playerProgress.AddLossRewardOnce(selectedCategory, secretWord);
+
+                    tryAgainButton.SetActive(true);
+                    nextWordButton.SetActive(false);
             }
             else
             {
