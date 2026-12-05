@@ -132,10 +132,9 @@ private Dictionary<string, string> clues =
     }
 
     if (availableWords.Count == 0)
-    {
-        Debug.Log("All words completed in " + category);
-        return "";
-    }
+{
+    availableWords.AddRange(categories[category]);
+}
 
     int randomIndex = Random.Range(0, availableWords.Count);
 

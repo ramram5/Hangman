@@ -29,29 +29,50 @@ public class GameManager : MonoBehaviour
     private int remainingAttempts = 6;
     private bool gameEnded = false;
     private char[] displayedWord;
-    private string selectedCategory = "Animals";
+    public string selectedCategory = "Animals";
 
     void Start()
+{
+    StartGameForCategory(selectedCategory);
+}
+
+public void StartGameForCategory(string category)
+{
+    selectedCategory = category;
+
+    secretWord = categoryManager.GetRandomWord(selectedCategory);
+
+    if (string.IsNullOrEmpty(secretWord))
     {
-        secretWord = categoryManager.GetRandomWord(selectedCategory);
-        clueText.text = categoryManager.GetClue(secretWord);
-        displayedWord = new char[secretWord.Length];
-
-        for (int i = 0; i < displayedWord.Length; i++)
-        {
-            displayedWord[i] = '_';
-        }
-
-        UpdateWordDisplay();
-        GenerateLetterButtons();
-        restartButton.SetActive(false);
-        nextWordButton.SetActive(false);
-        tryAgainButton.SetActive(false);
-
-        messageText.text = "Guess the word!";
-        UpdateAttemptsDisplay();
-        UpdateCategoryProgressDisplay();
+        messageText.text = "You've completed all words!";
+        return;
     }
+
+    remainingAttempts = 6;
+    wrongGuesses = 0;
+    gameEnded = false;
+
+    hangmanDrawing.UpdateDrawing(0);
+
+    clueText.text = categoryManager.GetClue(secretWord);
+    displayedWord = new char[secretWord.Length];
+
+    for (int i = 0; i < displayedWord.Length; i++)
+    {
+        displayedWord[i] = '_';
+    }
+
+    UpdateWordDisplay();
+    GenerateLetterButtons();
+
+    restartButton.SetActive(false);
+    nextWordButton.SetActive(false);
+    tryAgainButton.SetActive(false);
+
+    messageText.text = "Guess the word!";
+    UpdateAttemptsDisplay();
+    UpdateCategoryProgressDisplay();
+}
 
     void ResetRound()
 {

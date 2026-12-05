@@ -121,4 +121,81 @@ public void AddLossRewardOnce(string category, string word)
     
 }
 
+public bool IsCategoryUnlocked(string category)
+{
+    // These categories are free from the start
+    if (category == "Animals" || category == "Colors")
+    {
+        return true;
+    }
+
+    // Check if the category was already unlocked
+    string key = "Unlocked_" + category;
+
+    if (PlayerPrefs.GetInt(key, 0) == 1)
+    {
+        return true;
+    }
+
+    // Automatically unlock categories after completing requirements
+    if (category == "Technology" &&
+        GetCompletedWordCount("Animals") >= 10)
+    {
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    if (category == "Food" &&
+        GetCompletedWordCount("Colors") >= 10)
+    {
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    if (category == "Nature" &&
+        GetCompletedWordCount("Technology") >= 10)
+    {
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    return false;
+}
+
+public bool TryUnlockCategoryWithCoins(string category)
+{
+    if (IsCategoryUnlocked(category))
+    {
+        return true;
+    }
+
+    int price = 0;
+
+    if (category == "Technology" || category == "Food")
+    {
+        price = 100;
+    }
+    else if (category == "Nature")
+    {
+        price = 150;
+    }
+    else
+    {
+        return false;
+    }
+
+    if (!SpendCoins(price))
+    {
+        return false;
+    }
+
+    PlayerPrefs.SetInt("Unlocked_" + category, 1);
+    PlayerPrefs.Save();
+
+    return true;
+}
+
 }
