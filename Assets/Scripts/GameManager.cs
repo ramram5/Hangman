@@ -18,6 +18,11 @@ public class GameManager : MonoBehaviour
     public TMP_Text messageText;
     public TMP_Text attemptsText;
     public TMP_Text clueText;
+    public GameObject victoryPopup;
+    public GameObject defeatPopup;
+    public TMP_Text victoryRewardText;
+    public TMP_Text defeatAnswerText;
+    public TMP_Text defeatRewardText;
     public TMP_Text categoryProgressText;
     public HangmanDrawing hangmanDrawing;
     public GameObject restartButton;
@@ -65,6 +70,8 @@ public void StartGameForCategory(string category)
     UpdateWordDisplay();
     GenerateLetterButtons();
 
+    victoryPopup.SetActive(false);
+    defeatPopup.SetActive(false);
     restartButton.SetActive(false);
     nextWordButton.SetActive(false);
     tryAgainButton.SetActive(false);
@@ -96,6 +103,8 @@ public void StartGameForCategory(string category)
 
     messageText.text = "Guess the word!";
 
+    victoryPopup.SetActive(false);
+    defeatPopup.SetActive(false);
     nextWordButton.SetActive(false);
     tryAgainButton.SetActive(false);
     restartButton.SetActive(false);
@@ -200,22 +209,31 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
         if (correct)
         {
             if (System.Array.IndexOf(displayedWord, '_') == -1)
+    
             {
                 messageText.text = "You Win!";
                 gameEnded = true;
 
-                if (playerProgress.CompleteWord(selectedCategory, secretWord))
+                int coinsEarned = 0;
+
+            if (playerProgress.CompleteWord(selectedCategory, secretWord))
+                {
+                    playerProgress.AddCoins(20);
+                    coinsEarned += 20;
+
+                    UpdateCategoryProgressDisplay();
+
+            if (playerProgress.ClaimCategoryBonus(selectedCategory))
                     {
-                        playerProgress.AddCoins(20);
-                        UpdateCategoryProgressDisplay();
-
-                        if (playerProgress.ClaimCategoryBonus(selectedCategory))
-                        {
-                          messageText.text = "You completed the category! +50 Bonus Coins!";
-                         }
+                    coinsEarned += 50;
                     }
+                }
 
-                nextWordButton.SetActive(true);
+                victoryRewardText.text = "You earned " + coinsEarned + " coins!";
+
+                victoryPopup.SetActive(true);
+
+                nextWordButton.SetActive(false);
                 tryAgainButton.SetActive(false);
             }
             else
@@ -232,16 +250,20 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             hangmanDrawing.UpdateDrawing(wrongGuesses);
 
             if (remainingAttempts <= 0)
-            {
-                messageText.text =
-                "Game Over! The word was " + secretWord;
+        {
+            messageText.text = "Game Over! The word was " + secretWord;
 
-                    gameEnded = true;
-                    playerProgress.AddLossRewardOnce(selectedCategory, secretWord);
+            gameEnded = true;
+            playerProgress.AddLossRewardOnce(selectedCategory, secretWord);
 
-                    tryAgainButton.SetActive(true);
-                    nextWordButton.SetActive(false);
-            }
+            defeatAnswerText.text = "The word was: " + secretWord;
+            defeatRewardText.text = "You earned 5 coins!";
+
+            defeatPopup.SetActive(true);
+
+            tryAgainButton.SetActive(false);
+            nextWordButton.SetActive(false);
+        }
             else
             {
                 messageText.text =
