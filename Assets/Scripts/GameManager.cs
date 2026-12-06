@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text messageText;
     public TMP_Text attemptsText;
     public TMP_Text clueText;
+    public Button hintButton;
     public GameObject victoryPopup;
     public GameObject defeatPopup;
     public TMP_Text victoryRewardText;
@@ -288,5 +289,42 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             UnityEngine.SceneManagement.SceneManager
                 .GetActiveScene().buildIndex
         );
+    }
+        public void UseHint()
+    {
+        if (gameEnded)
+        {
+            return;
+        }
+
+        if (displayedWord == null ||
+            System.Array.IndexOf(displayedWord, '_') == -1)
+        {
+            return;
+        }
+
+        if (!playerProgress.SpendCoins(20))
+        {
+            messageText.text = "Not enough coins!";
+            return;
+        }
+
+        System.Collections.Generic.List<int> hiddenLetters =
+            new System.Collections.Generic.List<int>();
+
+        for (int i = 0; i < displayedWord.Length; i++)
+        {
+            if (displayedWord[i] == '_')
+            {
+                hiddenLetters.Add(i);
+            }
+        }
+
+        int randomIndex = Random.Range(0, hiddenLetters.Count);
+        int letterPosition = hiddenLetters[randomIndex];
+
+        char revealedLetter = secretWord[letterPosition];
+
+        GuessLetter(revealedLetter);
     }
 }
