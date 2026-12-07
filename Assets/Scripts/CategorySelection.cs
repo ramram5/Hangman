@@ -7,6 +7,7 @@ public class CategorySelection : MonoBehaviour
     public GameManager gameManager;
     public PlayerProgress playerProgress;
 
+    public GameObject homePanel;
     public GameObject categoryPanel;
     public GameObject gamePanel;
 
@@ -16,13 +17,27 @@ public class CategorySelection : MonoBehaviour
     public TMP_Text categoryMessageText;
 
     void Start()
-    {
-        categoryPanel.SetActive(true);
-        gamePanel.SetActive(false);
+{
+    homePanel.SetActive(true);
+    categoryPanel.SetActive(false);
+    gamePanel.SetActive(false);
 
-        UpdateCategoryStatus();
-    }
+    UpdateCategoryStatus();
+}
 
+public void OpenCategorySelection()
+{
+    homePanel.SetActive(false);
+    categoryPanel.SetActive(true);
+    gamePanel.SetActive(false);
+}
+
+public void BackToHome()
+{
+    categoryPanel.SetActive(false);
+    gamePanel.SetActive(false);
+    homePanel.SetActive(true);
+}
     void UpdateCategoryStatus()
     {
         technologyStatusText.text = playerProgress.IsCategoryUnlocked("Technology")

@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public Transform row5;
     public CategoryManager categoryManager;
     public PlayerProgress playerProgress;
+    public SettingsManager settingsManager;
     public GameObject letterButtonPrefab;
 
     public TMP_Text wordText;
@@ -209,6 +210,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
 
         if (correct)
         {
+            settingsManager.PlaySound(settingsManager.correctAnswerClip);
             if (System.Array.IndexOf(displayedWord, '_') == -1)
     
             {
@@ -232,6 +234,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
 
                 victoryRewardText.text = "You earned " + coinsEarned + " coins!";
 
+                settingsManager.PlaySound(settingsManager.victoryClip);
                 victoryPopup.SetActive(true);
 
                 nextWordButton.SetActive(false);
@@ -244,6 +247,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
         }
         else
         {
+            settingsManager.PlaySound(settingsManager.wrongAnswerClip);
             remainingAttempts--;
             wrongGuesses++;
 
@@ -260,6 +264,7 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             defeatAnswerText.text = "The word was: " + secretWord;
             defeatRewardText.text = "You earned 5 coins!";
 
+            settingsManager.PlaySound(settingsManager.defeatClip);
             defeatPopup.SetActive(true);
 
             tryAgainButton.SetActive(false);
