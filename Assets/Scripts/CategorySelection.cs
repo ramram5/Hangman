@@ -30,6 +30,7 @@ public void OpenCategorySelection()
     homePanel.SetActive(false);
     categoryPanel.SetActive(true);
     gamePanel.SetActive(false);
+    UpdateCategoryStatus();
 }
 
 public void BackToHome()

@@ -16,6 +16,7 @@ public class SettingsManager : MonoBehaviour
     public Image categoryBackground;
     public Image gameBackground;
     public Image settingsBackground;
+    public Image creditsBackground;
     public Image playButtonImage;
     public Image settingsButtonImage;
     public Image creditsButtonImage;
@@ -54,6 +55,10 @@ public class SettingsManager : MonoBehaviour
     public TMP_Text musicLabel;
     public TMP_Text soundLabel;
     public TMP_Text backButtonText;
+    public TMP_Text creditsMembersText;
+    public TMP_Text creditsTitleText;
+    public TMP_Text creditsBackButtonText;
+    public TMP_Text teamCreditsText;
 
     private bool isDarkMode = true;
 
@@ -129,6 +134,38 @@ void ApplyTheme()
     categoryBackground.color = backgroundColor;
     gameBackground.color = backgroundColor;
     settingsBackground.color = backgroundColor;
+    creditsBackground.color = backgroundColor;
+    if (creditsTitleText != null)
+    {
+        creditsTitleText.color = isDarkMode
+            ? new Color32(255, 200, 87, 255)
+            : new Color32(23, 45, 73, 255);
+    }
+
+    if (creditsMembersText != null)
+    {
+        creditsMembersText.color = isDarkMode
+            ? Color.white
+            : new Color32(23, 45, 73, 255);
+
+        string roleColor = isDarkMode ? "#FFC857" : "#3478D4";
+
+        creditsMembersText.text = creditsMembersText.text
+            .Replace("#FFC857", roleColor)
+            .Replace("#3478D4", roleColor);
+    }
+        if (teamCreditsText != null)
+    {
+        teamCreditsText.color = isDarkMode
+            ? Color.white
+            : new Color32(23, 45, 73, 255);
+    }
+
+    if (creditsBackButtonText != null)
+    {
+        creditsBackButtonText.color = Color.white;
+    }
+
     homeTitle.color = textColor;
     categoryTitle.color = textColor;
     gameTitle.color = textColor;

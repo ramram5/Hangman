@@ -204,4 +204,67 @@ public bool TryUnlockCategoryWithCoins(string category)
     return true;
 }
 
+
+public void ResetProgress()
+{
+    string[] categories =
+    {
+        "Animals", "Colors", "Technology", "Food", "Nature"
+    };
+
+    string[][] words =
+    {
+        new string[]
+        {
+            "TIGER", "LION", "ZEBRA", "MONKEY", "RABBIT",
+            "ELEPHANT", "GIRAFFE", "PENGUIN", "DOLPHIN", "KANGAROO"
+        },
+        new string[]
+        {
+            "RED", "BLUE", "GREEN", "PURPLE", "ORANGE",
+            "YELLOW", "PINK", "BLACK", "WHITE", "BROWN"
+        },
+        new string[]
+        {
+            "COMPUTER", "KEYBOARD", "MOUSE", "LAPTOP", "ANDROID",
+            "PRINTER", "MONITOR", "INTERNET", "SOFTWARE", "ROBOT"
+        },
+        new string[]
+        {
+            "PIZZA", "BURGER", "SPAGHETTI", "CHICKEN", "BANANA",
+            "MANGO", "APPLE", "SANDWICH", "PANCAKE", "CHOCOLATE"
+        },
+        new string[]
+        {
+            "FOREST", "MOUNTAIN", "OCEAN", "RIVER", "FLOWER",
+            "SUNSHINE", "VOLCANO", "DESERT", "WATERFALL", "RAINBOW"
+        }
+    };
+
+    PlayerPrefs.DeleteKey("Coins");
+
+    for (int i = 0; i < categories.Length; i++)
+    {
+        string category = categories[i];
+
+        PlayerPrefs.DeleteKey("CompletedCount_" + category);
+        PlayerPrefs.DeleteKey("CategoryBonus_" + category);
+
+        PlayerPrefs.DeleteKey("Unlocked_" + category);
+
+        foreach (string word in words[i])
+        {
+            PlayerPrefs.DeleteKey("Completed_" + category + "_" + word);
+            PlayerPrefs.DeleteKey("LossRewarded_" + category + "_" + word);
+        }
+    }
+
+    coins = 0;
+
+    PlayerPrefs.Save();
+
+    UpdateCoinsDisplay();
+}
+
+
 }
