@@ -15,7 +15,7 @@ public class CategorySelection : MonoBehaviour
     public TMP_Text foodStatusText;
     public TMP_Text natureStatusText;
     public TMP_Text categoryMessageText;
-
+    
     void Start()
 {
     homePanel.SetActive(true);
@@ -30,6 +30,7 @@ public void OpenCategorySelection()
     homePanel.SetActive(false);
     categoryPanel.SetActive(true);
     gamePanel.SetActive(false);
+
     UpdateCategoryStatus();
 }
 
@@ -39,6 +40,7 @@ public void BackToHome()
     gamePanel.SetActive(false);
     homePanel.SetActive(true);
 }
+
     void UpdateCategoryStatus()
     {
         technologyStatusText.text = playerProgress.IsCategoryUnlocked("Technology")
