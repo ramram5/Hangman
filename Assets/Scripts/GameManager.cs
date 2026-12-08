@@ -27,9 +27,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text defeatRewardText;
     public TMP_Text categoryProgressText;
     public HangmanDrawing hangmanDrawing;
-    public GameObject restartButton;
-    public GameObject nextWordButton;
-    public GameObject tryAgainButton;
+    
 
     private int wrongGuesses = 0;
     private string secretWord = "UNITY";
@@ -74,9 +72,6 @@ public void StartGameForCategory(string category)
 
     victoryPopup.SetActive(false);
     defeatPopup.SetActive(false);
-    restartButton.SetActive(false);
-    nextWordButton.SetActive(false);
-    tryAgainButton.SetActive(false);
 
     messageText.text = "Guess the word!";
     UpdateAttemptsDisplay();
@@ -107,9 +102,7 @@ public void StartGameForCategory(string category)
 
     victoryPopup.SetActive(false);
     defeatPopup.SetActive(false);
-    nextWordButton.SetActive(false);
-    tryAgainButton.SetActive(false);
-    restartButton.SetActive(false);
+   
 }
 
 void UpdateCategoryProgressDisplay()
@@ -126,7 +119,6 @@ public void NextWord()
     if (string.IsNullOrEmpty(secretWord))
     {
         messageText.text = "You've completed all words!";
-        nextWordButton.SetActive(false);
         return;
     }
 
@@ -237,12 +229,11 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
                 settingsManager.PlaySound(settingsManager.victoryClip);
                 victoryPopup.SetActive(true);
 
-                nextWordButton.SetActive(false);
-                tryAgainButton.SetActive(false);
+                
             }
             else
             {
-                messageText.text = "Good guess!";
+                messageText.text = "";
             }
         }
         else
@@ -267,8 +258,6 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             settingsManager.PlaySound(settingsManager.defeatClip);
             defeatPopup.SetActive(true);
 
-            tryAgainButton.SetActive(false);
-            nextWordButton.SetActive(false);
         }
             else
             {
