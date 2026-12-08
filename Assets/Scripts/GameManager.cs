@@ -250,10 +250,12 @@ Transform[] rows = { row1, row2, row3, row4, row5 };
             messageText.text = "Game Over! The word was " + secretWord;
 
             gameEnded = true;
-            playerProgress.AddLossRewardOnce(selectedCategory, secretWord);
+            bool earnedCoins = playerProgress.AddLossRewardOnce(selectedCategory, secretWord);
 
             defeatAnswerText.text = "The word was: " + secretWord;
-            defeatRewardText.text = "You earned 5 coins!";
+            defeatRewardText.text = earnedCoins
+            ? "You earned 5 coins!"
+            : "No coins earned!";
 
             settingsManager.PlaySound(settingsManager.defeatClip);
             defeatPopup.SetActive(true);

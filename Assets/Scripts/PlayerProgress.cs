@@ -50,7 +50,7 @@ public class PlayerProgress : MonoBehaviour
 {
     if (coinsText != null)
     {
-        coinsText.text = "Coins: " + coins;
+        coinsText.text = coins.ToString();
     }
 }
 
@@ -105,20 +105,26 @@ public bool IsWordCompleted(string category, string word)
     return PlayerPrefs.GetInt(key, 0) == 1;
 }
 
-public void AddLossRewardOnce(string category, string word)
+public bool AddLossRewardOnce(string category, string word)
 {
+    if (GetCompletedWordCount(category) >= 10)
+    {
+        return false;
+    }
+
     string key = "LossRewarded_" + category + "_" + word;
 
     if (PlayerPrefs.GetInt(key, 0) == 1)
     {
-        return;
+        return false;
     }
 
     PlayerPrefs.SetInt(key, 1);
     PlayerPrefs.Save();
 
     AddCoins(5);
-    
+
+    return true;
 }
 
 public bool IsCategoryUnlocked(string category)

@@ -16,12 +16,44 @@ public class SettingsManager : MonoBehaviour
     public Image categoryBackground;
     public Image gameBackground;
     public Image settingsBackground;
+    public Image playButtonImage;
+    public Image settingsButtonImage;
+    public Image creditsButtonImage;
+    public Image themeButtonImage;
+    public Image backButtonImage;
+    public Image musicSliderFill;
+    public Image musicSliderBackground;
+    public Image soundToggleBackground;
+    public TMP_Text playButtonText;
+    public TMP_Text settingsButtonText;
+    public TMP_Text creditsButtonText;
+    public Image animalsButtonImage;
+    public Image colorsButtonImage;
+    public Image technologyButtonImage;
+    public Image foodButtonImage;
+    public Image natureButtonImage;
+    public TMP_Text animalsButtonText;
+    public TMP_Text colorsButtonText;
+    public TMP_Text technologyButtonText;
+    public TMP_Text foodButtonText;
+    public TMP_Text natureButtonText;
+    public TMP_Text categoryProgressText;
+    public TMP_Text wordText;
+    public TMP_Text clueText;
+    public TMP_Text attemptsText;
+    public TMP_Text messageText;
+    public TMP_Text coinsText;
 
     [Header("Screen Titles")]
     public TMP_Text homeTitle;
     public TMP_Text categoryTitle;
     public TMP_Text gameTitle;
     public TMP_Text settingsTitle;
+    public TMP_Text homeSubtitle;
+    public TMP_Text themeLabel;
+    public TMP_Text musicLabel;
+    public TMP_Text soundLabel;
+    public TMP_Text backButtonText;
 
     private bool isDarkMode = true;
 
@@ -67,11 +99,18 @@ void ApplyTheme()
 {
     Color backgroundColor;
     Color textColor;
+    Color secondaryPanelColor;
+    Color secondaryTextColor;
+    Color borderColor;
+
 
     if (isDarkMode)
     {
         backgroundColor = new Color32(23, 45, 73, 255);
         textColor = Color.white;
+        secondaryPanelColor = new Color32(41, 65, 95, 255);
+    secondaryTextColor = new Color32(184, 204, 227, 255);
+    borderColor = new Color32(52, 120, 212, 255);
 
         themeButtonText.text = "LIGHT MODE";
     }
@@ -79,6 +118,9 @@ void ApplyTheme()
     {
         backgroundColor = new Color32(242, 245, 250, 255);
         textColor = new Color32(23, 45, 73, 255);
+        secondaryPanelColor = Color.white;
+        secondaryTextColor = new Color32(82, 103, 128, 255);
+        borderColor = new Color32(220, 228, 239, 255);
 
         themeButtonText.text = "DARK MODE";
     }
@@ -91,6 +133,59 @@ void ApplyTheme()
     categoryTitle.color = textColor;
     gameTitle.color = textColor;
     settingsTitle.color = textColor;
+    playButtonImage.color = new Color32(52, 120, 212, 255);
+
+    settingsButtonImage.color = isDarkMode
+        ? secondaryPanelColor
+        : borderColor;
+
+    creditsButtonImage.color = isDarkMode
+        ? secondaryPanelColor
+        : borderColor;
+    playButtonText.color = Color.white;
+
+    settingsButtonText.color = textColor;
+    creditsButtonText.color = textColor;
+
+    animalsButtonImage.color = Color.white;
+    colorsButtonImage.color = Color.white;
+    technologyButtonImage.color = Color.white;
+    foodButtonImage.color = Color.white;
+    natureButtonImage.color = Color.white;
+
+    animalsButtonText.color = Color.white;
+    colorsButtonText.color = Color.white;
+    technologyButtonText.color = Color.white;
+    foodButtonText.color = Color.white;
+    natureButtonText.color = Color.white;
+
+    homeSubtitle.color = secondaryTextColor;
+    categoryProgressText.color = secondaryTextColor;
+    wordText.color = textColor;
+    clueText.color = secondaryTextColor;
+    attemptsText.color = secondaryTextColor;
+    messageText.color = textColor;
+    themeLabel.color = textColor;
+    themeButtonText.color = Color.white;
+    musicLabel.color = textColor;
+    soundLabel.color = textColor;
+    backButtonText.color = textColor;
+    themeButtonImage.color = isDarkMode
+    ? secondaryPanelColor
+    : borderColor;
+
+    backButtonImage.color = isDarkMode
+    ? secondaryPanelColor
+    : borderColor;
+    musicSliderFill.color = new Color32(52, 120, 212, 255);
+
+    musicSliderBackground.color = isDarkMode
+    ? secondaryPanelColor
+    : borderColor;
+
+    soundToggleBackground.color = isDarkMode
+    ? secondaryPanelColor
+    : borderColor;
 }
 void Start()
 {
